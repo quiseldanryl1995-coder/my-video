@@ -39,6 +39,8 @@ if not any(d.use for d in prefs.devices):
     raise SystemExit("No GPU found")
 scene.cycles.device = "GPU"
 scene.cycles.samples = 32
+scene.cycles.use_denoising = False
+scene.render.use_persistent_data = True
 
 scene.render.resolution_x, scene.render.resolution_y = 1280, 720
 scene.render.fps = 24
