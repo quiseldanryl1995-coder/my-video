@@ -171,17 +171,8 @@ if bg_node:
     # Add some glow effect
     bg_node.inputs["Strength"].default_value = 1.5
 
-# Render settings - GPU if available, otherwise CPU
-try:
-    scene.render.engine = "CYCLES"
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "CUDA"
-    if any(d.type == "CUDA" for d in prefs.devices):
-        for d in prefs.devices:
-            d.use = True
-    scene.cycles.device = "GPU"
-except:
-    scene.render.engine = "BLENDER_EEVEE"
+# Render settings - CPU (EEVEE) for compatibility, no GPU required
+scene.render.engine = "BLENDER_EEVEE"
 
 scene.cycles.samples = 48  # Slightly fewer samples for faster render
 scene.render.use_persistent_data = True
